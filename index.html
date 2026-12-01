@@ -8,6 +8,10 @@
   <link rel="apple-touch-icon" href="assets/astral-mark.svg">
   <meta property="og:image" content="assets/astral-banner.svg">
   <meta name="description" content="Astral Laboratories builds practical, custom software with AI assistance to help people.">
+  <meta name="robots" content="index,follow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Astral Laboratories">
+  <meta name="twitter:description" content="Independent software, built to help people.">
   <meta property="og:title" content="Astral Laboratories — Ideas beyond the ordinary">
   <meta property="og:description" content="Astral Laboratories is a non-profit software initiative building practical software to help people.">
   <title>Astral Laboratories — Ideas beyond the ordinary</title>
@@ -15,6 +19,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :focus-visible{outline:2px solid #f5f5f2;outline-offset:4px;border-radius:3px}
+    ::selection{background:#e8e8e8;color:#080808}
+    .skip-link{position:fixed;z-index:30;top:10px;left:10px;padding:10px 14px;background:#f5f5f2;color:#080808;border-radius:5px;transform:translateY(-160%);transition:transform .2s}
+    .skip-link:focus{transform:translateY(0)}.skip-target{position:absolute;top:0;left:0}
+    .section-rule{height:1px;background:linear-gradient(90deg,transparent,#ffffff26,transparent);margin:0 auto;max-width:1120px}
+    .section-top .kicker:after{content:"";display:inline-block;width:34px;height:1px;background:#555;vertical-align:middle;margin-left:12px}
+    .project{background:radial-gradient(ellipse at 90% 0%,#ffffff0a,transparent 45%),linear-gradient(145deg,#141414,#0a0a0a)}
+    .project:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff04 50%,transparent 70%);opacity:0;transition:opacity .25s}
+    .project:hover:after{opacity:1}
+    .project-status{display:inline-flex;align-items:center;gap:7px;font:9px var(--mono);letter-spacing:.06em;color:#aaa}
+    .project-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#aaa;box-shadow:0 0 9px #aaa7}
+    .project-icon{position:relative;z-index:1}
+    .circle-card{background:radial-gradient(ellipse at 100% 0%,#ffffff0a,transparent 55%),linear-gradient(145deg,#131313,#0a0a0a);transition:transform .25s,border-color .25s}
+    .circle-card:hover{transform:translateY(-3px);border-color:#555}
+    .team-card{background:radial-gradient(ellipse at 100% 0%,#ffffff08,transparent 60%),linear-gradient(145deg,#121212,#0b0b0b)}
+    .contact-panel{max-width:900px;margin:0 auto;padding:clamp(26px,5vw,48px);border:1px solid #ffffff20;border-radius:12px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#ffffff0c,transparent 65%),linear-gradient(145deg,#121212,#090909)}
+    .contact-panel h3{font-size:clamp(25px,4vw,38px);letter-spacing:-.06em;margin:0 0 12px}
+    .contact-panel p{max-width:540px;margin:0 auto;color:#999;font-size:13px;line-height:1.8}
+    .contact-panel .actions{justify-content:center}
+    .star-field{position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(1px 1px at 14% 23%,#fff 99%,transparent),radial-gradient(1px 1px at 77% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 63% 73%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 58%,#fff 99%,transparent),radial-gradient(1px 1px at 31% 81%,#fff 99%,transparent);background-size:260px 220px}
+    @media(max-width:700px){.contact-panel{padding:26px 20px}.circle-card{min-height:0}}
     :root{color-scheme:dark;--bg:#080808;--panel:#101010;--line:#252525;--muted:#929292;--white:#f5f5f2;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 12%,#ffffff0a 0,transparent 42%),repeating-linear-gradient(135deg,#ffffff05 0,#ffffff05 1px,transparent 1px,transparent 7px);background-attachment:fixed;color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
     .grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.045;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
@@ -130,9 +155,12 @@
 </head>
 <body>
   <div class="grain"></div>
-  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GitHub</a></nav></div></header>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a href="#contact">Contact</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GitHub</a></nav></div></header>
   <main id="top">
+    <span id="main-content" tabindex="-1" class="skip-target" aria-label="Main content"></span>
     <div class="wrap hero">
+      <div class="star-field" aria-hidden="true"></div>
       <div class="orbit"><i></i></div>
       <div class="eyebrow"><span class="dot"></span> Independent software laboratory</div>
       <h1>Ideas beyond<br><span>the ordinary.</span></h1>
@@ -148,8 +176,8 @@
     <section id="projects"><div class="wrap">
       <div class="section-top reveal"><div><div class="kicker">02 / Selected work</div><h2>Made in the lab.</h2></div><p>These are some of the tools we're working on. Each project is built to solve a clear problem.</p></div>
       <div class="projects">
-        <a class="project reveal" href="https://github.com/AstralLabsLLC/SAH" target="_blank" rel="noreferrer"><div class="project-head"><span class="project-index">PROJECT / 001</span><span class="project-icon">SSH</span></div><h3>AstralSSH</h3><p>An SSH authentication system for virtual servers, designed to make infrastructure access more secure.</p><div class="project-foot"><span class="tag">SERVER SECURITY</span><span class="project-link">View project</span></div></a>
-        <a class="project reveal" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer"><div class="project-head"><span class="project-index">PROJECT / 002</span><span class="project-icon">SHOT</span></div><h3>AstralSHOT</h3><p>A screenshot tool for capturing, managing, and sharing images.</p><div class="project-foot"><span class="tag">SCREENSHOT TOOLING</span><span class="project-link">Explore on GitHub</span></div></a>
+        <a class="project reveal" href="https://github.com/AstralLabsLLC/SAH" target="_blank" rel="noreferrer"><div class="project-head"><span class="project-index">PROJECT / 001</span><span class="project-icon">SSH</span></div><h3>AstralSSH</h3><p>An SSH authentication system for virtual servers, designed to make infrastructure access more secure.</p><div class="project-foot"><span class="tag">SERVER SECURITY</span><span class="project-status">In development</span><span class="project-link">View project <span aria-hidden="true">↗</span></span></div></a>
+        <a class="project reveal" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer"><div class="project-head"><span class="project-index">PROJECT / 002</span><span class="project-icon">SHOT</span></div><h3>AstralSHOT</h3><p>A screenshot tool for capturing, managing, and sharing images.</p><div class="project-foot"><span class="tag">SCREENSHOT TOOLING</span><span class="project-status">In development</span><span class="project-link">Explore on GitHub <span aria-hidden="true">↗</span></span></div></a>
       </div>
     </div></section>
     <section id="team"><div class="wrap">
@@ -168,6 +196,7 @@
       </div>
       <p class="sponsor-note">We also want to recognise the people and organisations who sponsor Astral Laboratories. Sponsor acknowledgements will be added here as they join our circle.</p>
     </div></section>
+    <section id="contact"><div class="wrap"><div class="contact-panel reveal"><div class="kicker">05 / Get involved</div><h3>Have something worth building?</h3><p>Share an idea, report a problem, or explore how you can contribute. We are always interested in practical ways software can help.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Contact us on GitHub <span aria-hidden="true">↗</span></a></div></div></div></section>
     <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
