@@ -163,12 +163,47 @@
     @media(min-width:701px){.orbit{right:8%;top:50%;transform:translateY(-50%);opacity:.36}}
     @media(max-width:700px){.community-panel{align-items:flex-start;flex-direction:column}.community-panel .btn{width:100%;justify-content:center}.orbit{right:-25%;top:24%;transform:none;opacity:.22}}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-\n  </style>
+\n
+/* Opening sequence and responsive side navigation. */
+body{padding-left:244px}
+.sidebar{position:fixed;z-index:40;inset:0 auto 0 0;width:244px;padding:28px 20px;background:rgba(8,8,8,.94);backdrop-filter:blur(20px);border-right:1px solid #ffffff16;display:flex;flex-direction:column}
+.sidebar .brand{padding:8px 9px 30px;border-bottom:1px solid #ffffff16}
+.side-label{font:9px var(--mono);letter-spacing:.16em;color:#555;text-transform:uppercase;margin:30px 10px 12px}
+.side-links{display:grid;gap:6px}
+.side-links a{display:flex;align-items:center;gap:13px;padding:12px 11px;border:1px solid transparent;border-radius:6px;color:#929292;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+.side-links a:hover,.side-links a:focus-visible{color:#fff;background:#ffffff09;border-color:#ffffff12}
+.side-links a span{font:10px var(--mono);color:#555;width:18px}
+.side-bottom{margin-top:auto;display:grid;gap:10px}
+.side-bottom a{font:10px var(--mono);letter-spacing:.08em;color:#888;padding:10px}
+.side-bottom a:hover{color:#fff}
+.side-status{border-top:1px solid #ffffff16;padding:18px 10px 4px;color:#666;font:9px/1.8 var(--mono);letter-spacing:.08em}
+.nav{display:none}
+.mobile-menu{display:none;position:fixed;z-index:45;top:14px;left:14px;width:42px;height:42px;border:1px solid #ffffff25;border-radius:7px;background:#101010;color:#fff;font-size:19px}
+.entry-screen{position:fixed;z-index:100;inset:0;background:#080808;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
+.entry-screen:before{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 45px #ffffff04,0 0 0 90px #ffffff03;animation:entry-orbit 2.8s ease-out both}
+.entry-inner{position:relative;text-align:center;display:grid;justify-items:center;gap:18px;animation:entry-rise 1s cubic-bezier(.2,.8,.2,1) both}
+.entry-mark{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 0 22px #ffffff55);animation:entry-mark 1.4s ease both}
+.entry-name{font:10px var(--mono);letter-spacing:.32em;color:#aaa;text-transform:uppercase}
+.entry-line{height:1px;width:0;background:#eee;animation:entry-line .8s .35s ease forwards}
+.entry-caption{font:9px var(--mono);letter-spacing:.18em;color:#666;text-transform:uppercase;opacity:0;animation:entry-fade .6s .65s ease forwards}
+.entry-screen.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes entry-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes entry-mark{0%{opacity:0;transform:scale(.65) rotate(-18deg)}70%{opacity:1;transform:scale(1.08) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes entry-line{to{width:170px}}
+@keyframes entry-fade{to{opacity:1}}
+@keyframes entry-orbit{from{transform:scale(.72) rotate(-35deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@media(max-width:900px){body{padding-left:0}.sidebar{width:260px;transform:translateX(-105%);transition:transform .3s ease;box-shadow:18px 0 50px #0009}.sidebar.open{transform:translateX(0)}.mobile-menu{display:grid;place-items:center}.nav{display:none}.wrap{width:min(1120px,calc(100% - 48px))}.hero{padding-top:100px}}
+@media(max-width:420px){.sidebar{width:min(280px,86vw)}.entry-mark{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.entry-inner,.entry-mark,.entry-line,.entry-caption,.entry-screen:before{animation:none!important}.entry-line{width:170px}.entry-caption{opacity:1}.entry-screen{transition:none}}
+
+  </style>
 </head>
 <body>
+  <div class="entry-screen" id="entry-screen" aria-label="Astral Laboratories opening animation"><div class="entry-inner"><img class="entry-mark" src="assets/astral-mark.svg" alt=""><div class="entry-name">Astral Laboratories</div><div class="entry-line"></div><div class="entry-caption">Ideas beyond the ordinary</div></div></div>
+  <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <aside class="sidebar" id="sidebar"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><div class="side-label">Navigation</div><nav class="side-links" aria-label="Main navigation"><a href="#top"><span>00</span>Overview</a><a href="#about"><span>01</span>About</a><a href="#projects"><span>02</span>Projects</a><a href="#team"><span>03</span>The operators</a><a href="#circle"><span>04</span>Our circle</a><a href="#contact"><span>05</span>Contact</a></nav><div class="side-bottom"><a href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">DISCORD ↗</a><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><div class="side-status">INDEPENDENT SOFTWARE LABORATORY<br>BUILT WITH PURPOSE.</div></div></aside>
   <div class="grain"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a href="#contact">Contact</a><a class="nav-cta" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Discord</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
   <main id="top">
     <span id="main-content" tabindex="-1" class="skip-target" aria-label="Main content"></span>
     <div class="wrap hero">
@@ -214,8 +249,14 @@
   <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a class="discord-link" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">DISCORD</a><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-    if("IntersectionObserver" in window){document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));}
+    const entry=document.getElementById('entry-screen');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){entry.classList.add('done');}else{window.setTimeout(()=>entry.classList.add('done'),1900);}
+    const sidebar=document.getElementById('sidebar'),menu=document.getElementById('mobile-menu');
+    const closeSidebar=()=>{sidebar.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';};
+    menu.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';});
+    sidebar.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',closeSidebar));
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSidebar();});
+    if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));}
   </script>
 </body>
 </html>
