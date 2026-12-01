@@ -227,10 +227,26 @@ body{padding-left:244px}
 @media(max-width:600px){.space-planet{width:190px;right:-80px;bottom:-65px;opacity:.5}.space-orbit{width:115vw;height:55vw}.orbit-two{width:90vw;height:90vw}.space-coordinate{left:18px;bottom:18px;font-size:8px}.entry-emblem{width:96px;height:96px}.entry-mark{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.space-stars,.space-nebula,.space-planet,.space-orbit,.shooting-star,.emblem-ring{animation:none!important;opacity:1;transform:none}.space-planet{opacity:.45}.space-orbit{transform:translate(-50%,-50%)}}
 
+
+    /* Wordmark reveal: split ASTRAL in half to uncover the page. */
+    .entry-screen{background:#070707;isolation:isolate;transition:opacity .45s ease,visibility .45s ease}
+    .entry-screen:before{display:none}
+    .entry-screen .space-stars{opacity:.14;inset:0;animation:star-drift 24s linear infinite}
+    .entry-word{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:0;font-family:var(--sans);font-size:clamp(76px,17vw,210px);font-weight:800;line-height:.85;letter-spacing:-.105em;color:#f5f5f2;white-space:nowrap;text-shadow:0 0 55px #ffffff16}
+    .entry-part{display:block;will-change:transform,opacity}
+    .entry-part-left{animation:astral-left-exit 1.05s cubic-bezier(.72,0,.22,1) 1.15s forwards}
+    .entry-part-right{animation:astral-right-exit 1.05s cubic-bezier(.72,0,.22,1) 1.15s forwards}
+    .entry-caption{position:absolute;z-index:2;top:calc(50% + clamp(48px,9vw,112px));left:0;right:0;text-align:center;font:9px var(--mono);letter-spacing:.28em;color:#777;opacity:0;animation:entry-fade .5s .45s ease forwards}
+    .entry-screen.done{opacity:0;visibility:hidden;pointer-events:none}
+    @keyframes astral-left-exit{0%{transform:translateX(0);opacity:1}100%{transform:translateX(-110vw);opacity:.1}}
+    @keyframes astral-right-exit{0%{transform:translateX(0);opacity:1}100%{transform:translateX(110vw);opacity:.1}}
+    @media(max-width:600px){.entry-word{font-size:clamp(68px,19vw,120px)}.entry-caption{top:calc(50% + 48px);font-size:8px;letter-spacing:.2em}}
+    @media(prefers-reduced-motion:reduce){.entry-part-left,.entry-part-right{animation:none!important}.entry-caption{opacity:1}.entry-screen{transition:none}}
+
   </style>
 </head>
 <body>
-  <div class="entry-screen" id="entry-screen" aria-label="Astral Laboratories space-themed opening animation"><div class="space-stars" aria-hidden="true"></div><div class="space-nebula" aria-hidden="true"></div><div class="space-planet" aria-hidden="true"></div><div class="space-orbit orbit-one" aria-hidden="true"></div><div class="space-orbit orbit-two" aria-hidden="true"></div><div class="shooting-star" aria-hidden="true"></div><div class="entry-inner"><div class="entry-emblem"><span class="emblem-ring"></span><img class="entry-mark" src="assets/astral-mark.svg" alt=""></div><div class="entry-name">Astral Laboratories</div><div class="entry-line"></div><div class="entry-caption">Ideas beyond the ordinary</div></div><div class="space-coordinate" aria-hidden="true">DEEP SPACE / ASTRAL-01</div></div>
+  <div class="entry-screen" id="entry-screen" aria-label="Astral opening animation"><div class="space-stars" aria-hidden="true"></div><div class="entry-word" aria-label="Astral"><span class="entry-part entry-part-left">AST</span><span class="entry-part entry-part-right">RAL</span></div><div class="entry-caption">IDEAS BEYOND THE ORDINARY</div></div>
   <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   <aside class="sidebar" id="sidebar"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><div class="side-label">Navigation</div><nav class="side-links" aria-label="Main navigation"><a href="#top"><span>00</span>Overview</a><a href="#about"><span>01</span>About</a><a href="#projects"><span>02</span>Projects</a><a href="#team"><span>03</span>The operators</a><a href="#circle"><span>04</span>Our circle</a><a href="#contact"><span>05</span>Contact</a></nav><div class="side-bottom"><a href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">DISCORD ↗</a><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><div class="side-status">INDEPENDENT SOFTWARE LABORATORY<br>BUILT WITH PURPOSE.</div></div></aside>
   <div class="grain"></div>
@@ -281,7 +297,7 @@ body{padding-left:244px}
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
     const entry=document.getElementById('entry-screen');
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){entry.classList.add('done');}else{window.setTimeout(()=>entry.classList.add('done'),1900);}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){entry.classList.add('done');}else{window.setTimeout(()=>entry.classList.add('done'),2250);}
     const sidebar=document.getElementById('sidebar'),menu=document.getElementById('mobile-menu');
     const closeSidebar=()=>{sidebar.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';};
     menu.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';});
