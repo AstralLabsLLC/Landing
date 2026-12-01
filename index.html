@@ -196,10 +196,41 @@ body{padding-left:244px}
 @media(max-width:420px){.sidebar{width:min(280px,86vw)}.entry-mark{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){.entry-inner,.entry-mark,.entry-line,.entry-caption,.entry-screen:before{animation:none!important}.entry-line{width:170px}.entry-caption{opacity:1}.entry-screen{transition:none}}
 
+
+/* Spaceflight-style opening sequence. */
+.entry-screen{isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#111a2b 0%,#090d19 34%,#05070d 72%,#030407 100%)}
+.space-stars{position:absolute;inset:-20%;opacity:0;background-image:radial-gradient(1px 1px at 7% 13%,#fff 99%,transparent),radial-gradient(1px 1px at 17% 71%,#dce8ff 99%,transparent),radial-gradient(2px 2px at 29% 32%,#fff 99%,transparent),radial-gradient(1px 1px at 42% 82%,#fff 99%,transparent),radial-gradient(1px 1px at 54% 18%,#dce8ff 99%,transparent),radial-gradient(2px 2px at 68% 61%,#fff 99%,transparent),radial-gradient(1px 1px at 79% 26%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 78%,#dce8ff 99%,transparent),radial-gradient(1px 1px at 95% 9%,#fff 99%,transparent);background-size:310px 260px;animation:star-drift 18s linear infinite,entry-fade 1.2s .1s ease forwards}
+.space-nebula{position:absolute;inset:-25%;opacity:0;background:radial-gradient(ellipse at 30% 48%,#536b9b26,transparent 32%),radial-gradient(ellipse at 70% 55%,#79629b24,transparent 30%),radial-gradient(ellipse at 50% 85%,#4c78951c,transparent 28%);filter:blur(24px);animation:nebula-breathe 4s ease-in-out infinite alternate,entry-fade 1.4s ease forwards}
+.space-planet{position:absolute;width:clamp(170px,25vw,310px);aspect-ratio:1;border-radius:50%;right:clamp(-90px,8vw,130px);bottom:clamp(-110px,4vh,30px);background:radial-gradient(circle at 32% 27%,#71809a 0%,#39465f 20%,#182338 48%,#080d18 72%);box-shadow:inset -25px -20px 55px #02040b,0 0 65px #536b9b25;opacity:0;transform:translate(80px,50px) scale(.72);animation:planet-arrive 2s .15s cubic-bezier(.16,.75,.2,1) forwards}
+.space-planet:after{content:"";position:absolute;inset:13% 5%;border-radius:50%;background:repeating-linear-gradient(168deg,transparent 0 18px,#dce5f31a 19px 20px,transparent 21px 34px);filter:blur(5px);opacity:.55}
+.space-orbit{position:absolute;left:50%;top:50%;width:min(78vw,900px);height:min(30vw,340px);border:1px solid #b8c9e31b;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg) scale(.72);opacity:0;box-shadow:0 0 35px #8aa6d00a;animation:orbit-arrive 2.4s .1s ease-out forwards}
+.orbit-two{width:min(62vw,700px);height:min(52vw,560px);transform:translate(-50%,-50%) rotate(58deg) scale(.8);border-color:#a9b9d014;animation-delay:.25s}
+.shooting-star{position:absolute;top:22%;left:-18%;width:150px;height:1px;background:linear-gradient(90deg,transparent,#d9e8ff,#fff);box-shadow:0 0 10px #d9e8ff;transform:rotate(-24deg);opacity:0;animation:shoot 1.1s .55s ease-out both}
+.shooting-star:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #d9e8ff}
+.entry-screen:before{width:min(48vw,520px);border-color:#dce8ff1c;box-shadow:0 0 0 34px #ffffff03,0 0 0 75px #ffffff02;animation:entry-orbit 2.8s ease-out both}
+.entry-inner{z-index:2;gap:17px;text-shadow:0 2px 24px #000}
+.entry-emblem{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.entry-mark{width:64px;height:64px;filter:drop-shadow(0 0 25px #dce8ff88);animation:entry-mark 1.5s ease both}
+.emblem-ring{position:absolute;inset:0;border:1px solid #dce8ff40;border-radius:50%;box-shadow:0 0 30px #829cc52a,inset 0 0 25px #829cc514;animation:ring-spin 8s linear infinite}
+.emblem-ring:before,.emblem-ring:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#eaf2ff;box-shadow:0 0 12px #fff}
+.emblem-ring:before{top:13px;left:22px}.emblem-ring:after{right:7px;bottom:28px;width:3px;height:3px}
+.entry-name{color:#e4eaf5;letter-spacing:.34em}
+.entry-line{background:linear-gradient(90deg,transparent,#dce8ff,transparent);box-shadow:0 0 12px #b8c9e355}
+.entry-caption{color:#9baac2}
+.space-coordinate{position:absolute;left:30px;bottom:26px;font:9px var(--mono);letter-spacing:.18em;color:#65738a;opacity:0;animation:entry-fade .7s 1s ease forwards}
+@keyframes star-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-35px,20px,0)}}
+@keyframes nebula-breathe{from{transform:scale(.96);filter:blur(24px)}to{transform:scale(1.08);filter:blur(34px)}}
+@keyframes planet-arrive{to{opacity:.72;transform:translate(0,0) scale(1)}}
+@keyframes orbit-arrive{to{opacity:1;transform:translate(-50%,-50%) rotate(-22deg) scale(1)}}
+@keyframes shoot{0%{opacity:0;transform:translate(-20vw,-8vh) rotate(-24deg)}15%{opacity:1}100%{opacity:0;transform:translate(130vw,48vh) rotate(-24deg)}}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.space-planet{width:190px;right:-80px;bottom:-65px;opacity:.5}.space-orbit{width:115vw;height:55vw}.orbit-two{width:90vw;height:90vw}.space-coordinate{left:18px;bottom:18px;font-size:8px}.entry-emblem{width:96px;height:96px}.entry-mark{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.space-stars,.space-nebula,.space-planet,.space-orbit,.shooting-star,.emblem-ring{animation:none!important;opacity:1;transform:none}.space-planet{opacity:.45}.space-orbit{transform:translate(-50%,-50%)}}
+
   </style>
 </head>
 <body>
-  <div class="entry-screen" id="entry-screen" aria-label="Astral Laboratories opening animation"><div class="entry-inner"><img class="entry-mark" src="assets/astral-mark.svg" alt=""><div class="entry-name">Astral Laboratories</div><div class="entry-line"></div><div class="entry-caption">Ideas beyond the ordinary</div></div></div>
+  <div class="entry-screen" id="entry-screen" aria-label="Astral Laboratories space-themed opening animation"><div class="space-stars" aria-hidden="true"></div><div class="space-nebula" aria-hidden="true"></div><div class="space-planet" aria-hidden="true"></div><div class="space-orbit orbit-one" aria-hidden="true"></div><div class="space-orbit orbit-two" aria-hidden="true"></div><div class="shooting-star" aria-hidden="true"></div><div class="entry-inner"><div class="entry-emblem"><span class="emblem-ring"></span><img class="entry-mark" src="assets/astral-mark.svg" alt=""></div><div class="entry-name">Astral Laboratories</div><div class="entry-line"></div><div class="entry-caption">Ideas beyond the ordinary</div></div><div class="space-coordinate" aria-hidden="true">DEEP SPACE / ASTRAL-01</div></div>
   <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   <aside class="sidebar" id="sidebar"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><div class="side-label">Navigation</div><nav class="side-links" aria-label="Main navigation"><a href="#top"><span>00</span>Overview</a><a href="#about"><span>01</span>About</a><a href="#projects"><span>02</span>Projects</a><a href="#team"><span>03</span>The operators</a><a href="#circle"><span>04</span>Our circle</a><a href="#contact"><span>05</span>Contact</a></nav><div class="side-bottom"><a href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">DISCORD ↗</a><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><div class="side-status">INDEPENDENT SOFTWARE LABORATORY<br>BUILT WITH PURPOSE.</div></div></aside>
   <div class="grain"></div>
