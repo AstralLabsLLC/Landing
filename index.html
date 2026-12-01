@@ -70,13 +70,17 @@
     .principle,.project{min-width:0}
     .project-foot{gap:12px;flex-wrap:wrap}
     .tag{max-width:100%;white-space:normal}
-    @media(max-width:900px){\n      .circle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:900px){
+      .circle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .manifesto{grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,48px)}
       .orbit{right:-4%;opacity:.42}
       .hero{min-height:620px}
     }
     @media(max-width:700px){
-      .wrap{width:calc(100% - 36px)}\n      .circle-grid{grid-template-columns:1fr}\n      .hero{min-height:calc(100svh - 66px)}\n      .orbit{right:50%;top:45%;transform:translate(50%,-50%)}
+      .wrap{width:calc(100% - 36px)}
+      .circle-grid{grid-template-columns:1fr}
+      .hero{min-height:calc(100svh - 66px)}
+      .orbit{right:50%;top:45%;transform:translate(50%,-50%)}
       .nav{height:66px}
       .nav>.wrap{width:calc(100% - 36px);padding:0}
       .brand{font-size:16px;gap:8px}
@@ -155,7 +159,16 @@
         <article class="team-card reveal"><img class="team-avatar" src="https://cdn.discordapp.com/avatars/1493974596624449721/b0e52b912a4e19cdd0ee626a7a974085.png?size=128" alt="Nikola Tesla's profile picture" loading="lazy"><div><div class="team-name">Nikola Tesla</div><div class="team-role">Operator</div></div></article>
       </div>
     </div></section>
-    <section id="circle"><div class="wrap">\n      <div class="section-top reveal"><div><div class="kicker">04 / Our circle</div><h2>People building things.</h2></div><p>Independent projects and teams connected by a shared interest in useful technology.</p></div>\n      <div class="circle-grid">\n        <article class="circle-card reveal"><span class="circle-type">Community and services</span><h3>Verslabs</h3><p>The community and project run by Claire and a co-founder, providing reliable services across Discord and the internet.</p></article>\n        <article class="circle-card reveal"><span class="circle-type">Studio project</span><h3>Minovia</h3><p>A studio project created and led by Claire.</p></article>\n        <article class="circle-card reveal"><span class="circle-type">Link in bio</span><h3>Fang</h3><p>A project competing with link-in-bio services, owned by Claire and Astral Laboratories.</p></article>\n      </div>\n      <p class="sponsor-note">We also want to recognise the people and organisations who sponsor Astral Laboratories. Sponsor acknowledgements will be added here as they join our circle.</p>\n    </div></section>\n    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
+    <section id="circle"><div class="wrap">
+      <div class="section-top reveal"><div><div class="kicker">04 / Our circle</div><h2>People building things.</h2></div><p>Independent projects and teams connected by a shared interest in useful technology.</p></div>
+      <div class="circle-grid">
+        <article class="circle-card reveal"><span class="circle-type">Community and services</span><h3>Verslabs</h3><p>The community and project run by Claire and a co-founder, providing reliable services across Discord and the internet.</p></article>
+        <article class="circle-card reveal"><span class="circle-type">Studio project</span><h3>Minovia</h3><p>A studio project created and led by Claire.</p></article>
+        <article class="circle-card reveal"><span class="circle-type">Link in bio</span><h3>Fang</h3><p>A project competing with link-in-bio services, owned by Claire and Astral Laboratories.</p></article>
+      </div>
+      <p class="sponsor-note">We also want to recognise the people and organisations who sponsor Astral Laboratories. Sponsor acknowledgements will be added here as they join our circle.</p>
+    </div></section>
+    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
   <script>
