@@ -151,12 +151,24 @@
     }
     @media(prefers-reduced-motion:reduce){.orbit{animation:none}}
 
-  </style>
+
+    /* Final refinement: community entry point, consistent orbit, and resilient motion. */
+    .community-panel{max-width:900px;margin:0 auto 22px;padding:clamp(24px,4vw,38px);border:1px solid #ffffff20;border-radius:12px;background:radial-gradient(ellipse at 8% 0%,#ffffff0c,transparent 55%),linear-gradient(145deg,#131313,#090909);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .community-panel h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.055em;margin:8px 0}
+    .community-panel p{color:#999;font-size:13px;line-height:1.8;margin:0;max-width:540px}
+    .community-panel .btn{flex:none}
+    .nav-discord{border-color:#555;background:#f2f2ef;color:#080808!important}
+    .project-note{font-size:10px;color:#777;line-height:1.6;margin-top:14px}
+    .footer-links a.discord-link{color:#eee}
+    @media(min-width:701px){.orbit{right:8%;top:50%;transform:translateY(-50%);opacity:.36}}
+    @media(max-width:700px){.community-panel{align-items:flex-start;flex-direction:column}.community-panel .btn{width:100%;justify-content:center}.orbit{right:-25%;top:24%;transform:none;opacity:.22}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+\n  </style>
 </head>
 <body>
   <div class="grain"></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a href="#contact">Contact</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GitHub</a></nav></div></header>
+  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a href="#contact">Contact</a><a class="nav-cta" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Discord</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
   <main id="top">
     <span id="main-content" tabindex="-1" class="skip-target" aria-label="Main content"></span>
     <div class="wrap hero">
@@ -165,7 +177,7 @@
       <div class="eyebrow"><span class="dot"></span> Independent software laboratory</div>
       <h1>Ideas beyond<br><span>the ordinary.</span></h1>
       <p class="hero-copy">Astral Laboratories is a non-profit software initiative. We build custom software with AI assistance, create useful tools, and share our work to help people.</p>
-      <div class="actions"><a class="btn btn-primary" href="#projects">Explore our work</a><a class="btn btn-secondary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Find us on GitHub</a></div>
+      <div class="actions"><a class="btn btn-primary" href="#projects">Explore our work</a><a class="btn btn-secondary" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a></div>
       <div class="hero-meta">ASTRAL LABORATORIES<br>EXPLORING WHAT SOFTWARE CAN DO.</div>
     </div>
     <section id="about"><div class="wrap">
@@ -196,14 +208,14 @@
       </div>
       <p class="sponsor-note">We also want to recognise the people and organisations who sponsor Astral Laboratories. Sponsor acknowledgements will be added here as they join our circle.</p>
     </div></section>
-    <section id="contact"><div class="wrap"><div class="contact-panel reveal"><div class="kicker">05 / Get involved</div><h3>Have something worth building?</h3><p>Share an idea, report a problem, or explore how you can contribute. We are always interested in practical ways software can help.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Contact us on GitHub <span aria-hidden="true">↗</span></a></div></div></div></section>
-    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
+    <section id="contact"><div class="wrap"><div class="community-panel reveal"><div><div class="kicker">COMMUNITY / DISCORD</div><h3>Build alongside us.</h3><p>Join the Astral Laboratories community to follow project progress, share ideas, ask questions, and meet the people behind the work.</p></div><a class="btn btn-primary" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a></div><div class="contact-panel reveal"><div class="kicker">05 / Get involved</div><h3>Have something worth building?</h3><p>Share an idea, report a problem, or explore how you can contribute. We are always interested in practical ways software can help.</p><div class="actions"><a class="btn btn-primary" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Join our Discord <span aria-hidden="true">↗</span></a><a class="btn btn-secondary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div></div></section>
+    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">Join our Discord</a><a class="btn btn-secondary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">Connect on GitHub</a></div></div>
   </main>
-  <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
+  <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a class="discord-link" href="https://discord.gg/ccJjjtntXK" target="_blank" rel="noopener noreferrer">DISCORD</a><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    if("IntersectionObserver" in window){document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));}
   </script>
 </body>
 </html>
