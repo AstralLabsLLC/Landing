@@ -9,7 +9,7 @@
   <meta property="og:image" content="assets/astral-banner.svg">
   <meta name="description" content="Astral Laboratories builds practical, custom software with AI assistance to help people.">
   <meta property="og:title" content="Astral Laboratories — Ideas beyond the ordinary">
-  <meta property="og:description" content="Astral Laboratories is a non-profit software initiative building thoughtful technology to help people.">
+  <meta property="og:description" content="Astral Laboratories is a non-profit software initiative building practical software to help people.">
   <title>Astral Laboratories — Ideas beyond the ordinary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,31 @@
     .closing{padding:90px 0 105px;text-align:center}.closing h2{font-size:clamp(40px,7vw,76px);letter-spacing:-.08em;line-height:1.02;margin:20px auto;max-width:760px}.closing p{font-size:13px;color:#999;line-height:1.8;max-width:440px;margin:0 auto}.closing .actions{justify-content:center}
     footer{border-top:1px solid #ffffff12;padding:25px 0 35px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:#666;font:10px var(--mono)}footer a:hover{color:#fff}.footer-links{display:flex;gap:20px}
 
+    /* Centered, viewport-safe layout and circle cards. */
+    html,body{width:100%;max-width:100%;overflow-x:clip}
+    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .hero{align-items:center;text-align:center;min-height:calc(100svh - 76px);padding:clamp(64px,9vh,110px) 0 100px}
+    .hero:before,.hero:after{inset:0}
+    .hero h1{max-width:12ch;margin-inline:auto}
+    .hero-copy{margin-inline:auto}
+    .hero .eyebrow{justify-content:center}
+    .hero .actions{justify-content:center}
+    .hero-meta{left:0;right:0;text-align:center}
+    .orbit{right:50%;top:50%;transform:translate(50%,-50%);opacity:.24}
+    section>.wrap,.closing{max-width:100%}
+    .section-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+    .section-top p{max-width:560px}
+    .manifesto{grid-template-columns:1fr;gap:22px;max-width:760px;margin-inline:auto;text-align:center}
+    .manifesto-copy{max-width:680px;margin-inline:auto}
+    .principles{max-width:900px;margin:42px auto 0}
+    .projects{max-width:980px;margin-inline:auto;text-align:left}
+    .team-grid{max-width:760px;margin-inline:auto}
+    .circle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:0 auto}
+    .circle-card{min-width:0;min-height:220px;padding:26px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#121212,#0b0b0b);display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+    .circle-type{font:10px var(--mono);letter-spacing:.12em;color:#888;text-transform:uppercase}
+    .circle-card h3{font-size:26px;letter-spacing:-.06em;margin:28px 0 10px}
+    .circle-card p{font-size:12px;line-height:1.85;color:#999;margin:0}
+    .sponsor-note{max-width:760px;margin:24px auto 0;text-align:center;color:#777;font-size:12px;line-height:1.8}
     .closing-quote{max-width:760px;margin:24px auto 30px;padding:0;font-size:clamp(20px,3.2vw,32px);line-height:1.5;letter-spacing:-.035em;color:#d8d8d8;font-weight:500}
     .project-icon{font:10px var(--mono);letter-spacing:.06em;color:#bbb}
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
@@ -45,13 +70,13 @@
     .principle,.project{min-width:0}
     .project-foot{gap:12px;flex-wrap:wrap}
     .tag{max-width:100%;white-space:normal}
-    @media(max-width:900px){
+    @media(max-width:900px){\n      .circle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .manifesto{grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,48px)}
       .orbit{right:-4%;opacity:.42}
       .hero{min-height:620px}
     }
     @media(max-width:700px){
-      .wrap{width:calc(100% - 36px)}
+      .wrap{width:calc(100% - 36px)}\n      .circle-grid{grid-template-columns:1fr}\n      .hero{min-height:calc(100svh - 66px)}\n      .orbit{right:50%;top:45%;transform:translate(50%,-50%)}
       .nav{height:66px}
       .nav>.wrap{width:calc(100% - 36px);padding:0}
       .brand{font-size:16px;gap:8px}
@@ -101,7 +126,7 @@
 </head>
 <body>
   <div class="grain"></div>
-  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GitHub</a></nav></div></header>
+  <header class="nav"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#top"><img class="mark" src="assets/astral-mark.svg" alt="Astral Laboratories emblem"><span>astral<span style="color:#888">labs</span><small> / LABORATORIES</small></span></a><nav class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#team">People</a><a href="#circle">Our circle</a><a class="nav-cta" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GitHub</a></nav></div></header>
   <main id="top">
     <div class="wrap hero">
       <div class="orbit"><i></i></div>
@@ -124,13 +149,13 @@
       </div>
     </div></section>
     <section id="team"><div class="wrap">
-      <div class="section-top reveal"><div><div class="kicker">03 / The people</div><h2>The operators.</h2></div><p>The people behind Astral Laboratories and its projects.</p></div>
+      <div class="section-top reveal"><div><div class="kicker">03 / The people</div><h2>The operators.</h2></div><p>The people behind Astral Laboratories and its work.</p></div>
       <div class="team-grid">
         <article class="team-card reveal"><img class="team-avatar" src="https://cdn.discordapp.com/avatars/1085133425658298369/941253661273a20f9b6ddca094a415a4.png?size=128" alt="Aglowstick's profile picture" loading="lazy"><div><div class="team-name">Aglowstick</div><div class="team-role">Operator</div></div></article>
         <article class="team-card reveal"><img class="team-avatar" src="https://cdn.discordapp.com/avatars/1493974596624449721/b0e52b912a4e19cdd0ee626a7a974085.png?size=128" alt="Nikola Tesla's profile picture" loading="lazy"><div><div class="team-name">Nikola Tesla</div><div class="team-role">Operator</div></div></article>
       </div>
     </div></section>
-    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
+    <section id="circle"><div class="wrap">\n      <div class="section-top reveal"><div><div class="kicker">04 / Our circle</div><h2>People building things.</h2></div><p>Independent projects and teams connected by a shared interest in useful technology.</p></div>\n      <div class="circle-grid">\n        <article class="circle-card reveal"><span class="circle-type">Community and services</span><h3>Verslabs</h3><p>The community and project run by Claire and a co-founder, providing reliable services across Discord and the internet.</p></article>\n        <article class="circle-card reveal"><span class="circle-type">Studio project</span><h3>Minovia</h3><p>A studio project created and led by Claire.</p></article>\n        <article class="circle-card reveal"><span class="circle-type">Link in bio</span><h3>Fang</h3><p>A project competing with link-in-bio services, owned by Claire and Astral Laboratories.</p></article>\n      </div>\n      <p class="sponsor-note">We also want to recognise the people and organisations who sponsor Astral Laboratories. Sponsor acknowledgements will be added here as they join our circle.</p>\n    </div></section>\n    <div class="wrap closing reveal"><div class="eyebrow" style="justify-content:center"><span class="dot"></span> Built to make a difference</div><blockquote class="closing-quote">“Let’s make something work, for the very last time until we change the world.”</blockquote><h2>Let's make something matter.</h2><p>Have an idea or a problem we could help solve? Get in touch or follow our work on GitHub.</p><div class="actions"><a class="btn btn-primary" href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">Connect on GitHub</a></div></div>
   </main>
   <footer class="wrap"><span>© <span id="year"></span> ASTRAL LABORATORIES</span><div class="footer-links"><a href="https://github.com/AstralLabsLLC" target="_blank" rel="noreferrer">GITHUB</a><a href="#top">BACK TO TOP</a></div><span>BUILT WITH PURPOSE.</span></footer>
   <script>
